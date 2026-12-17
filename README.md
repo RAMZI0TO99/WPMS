@@ -4,6 +4,16 @@ A computer vision prototype that turns camera detections into manager-presence s
 
 The project explores the full path from video inference to reviewable session records. Presence means visibility in a camera feed; configurable floor zones and physical entry/exit boundaries are not implemented.
 
+## Run the tracker checks
+
+From a fresh clone, run the state-machine tests with Python 3.10 or newer:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The seven tests use scripted observations and Python's standard library. They show how consecutive frames confirm an entry, how missed or duplicate observations affect confirmation, and when a confirmed track emits an exit. Use the [camera and dashboard setup](#setup) to try the full pipeline. [GitHub Actions](https://github.com/RAMZI0TO99/WPMS/actions/workflows/state-machine.yml) runs the same checks on Python 3.10 and 3.13.
+
 ## What it does
 
 - Reads webcam or video-file sources with OpenCV and runs a YOLO model with ByteTrack IDs.
@@ -127,11 +137,3 @@ An optional [TensorRT export helper](src/export_engine.py) is included; it requi
 - On startup, previously open sessions are closed with their entry time as the exit time. These records are cleanup artifacts rather than measured attendance durations.
 - Detection, face matching, occlusion handling, and tracking need evaluation on the intended camera conditions. There is no committed sample dataset or published accuracy/latency benchmark.
 - These instructions reflect the source and manifests. A full installation, webcam run, training run, and dashboard session have not been independently validated as part of the documentation update.
-
-The state-machine regression tests need only Python's standard library and run without model weights or cameras:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-These tests cover consecutive-frame confirmation, missed frames, duplicate observations, independent track IDs, and the exit grace period. GitHub Actions runs them on Python 3.10 and 3.13.
