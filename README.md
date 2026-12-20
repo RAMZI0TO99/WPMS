@@ -4,6 +4,8 @@ A computer vision prototype that turns camera detections into manager-presence s
 
 The project explores the full path from video inference to reviewable session records. Presence means visibility in a camera feed; configurable floor zones and physical entry/exit boundaries are not implemented.
 
+For a fast reviewer path, see [`docs/PORTFOLIO_EVIDENCE.md`](docs/PORTFOLIO_EVIDENCE.md) and run the synthetic state-machine trace before setting up a camera.
+
 ## Run the tracker checks
 
 From a fresh clone, run the state-machine tests with Python 3.10 or newer:
@@ -12,7 +14,17 @@ From a fresh clone, run the state-machine tests with Python 3.10 or newer:
 python -m unittest discover -s tests -v
 ```
 
-The seven tests use scripted observations and Python's standard library. They show how consecutive frames confirm an entry, how missed or duplicate observations affect confirmation, and when a confirmed track emits an exit. Use the [camera and dashboard setup](#setup) to try the full pipeline. [GitHub Actions](https://github.com/RAMZI0TO99/WPMS/actions/workflows/state-machine.yml) runs the same checks on Python 3.10 and 3.13.
+The eight tests use scripted observations and Python's standard library. They show how consecutive frames confirm an entry, how missed or duplicate observations affect confirmation, when a confirmed track emits an exit, and how a restart closes a dangling database session at the restart time. Use the [camera and dashboard setup](#setup) to try the full pipeline. [GitHub Actions](https://github.com/RAMZI0TO99/WPMS/actions/workflows/state-machine.yml) runs the same checks on Python 3.10 and 3.13.
+
+### Synthetic trace demo
+
+This runs the core state machine without a webcam, model weights, or private footage.
+
+```bash
+python -m examples.state_machine_trace
+```
+
+It prints one `ENTRY` event after three consecutive observations and one `EXIT` event after the five-second grace period. The trace is a behavior demonstration, not a computer-vision accuracy benchmark.
 
 ## What it does
 
@@ -134,6 +146,6 @@ An optional [TensorRT export helper](src/export_engine.py) is included; it requi
 
 - Timestamps use processing wall-clock time. Capture keeps recent frames and may skip intermediate frames, so recorded-video session durations do not represent the source video's timeline.
 - The database merges a returning track's session when its previous exit was less than 60 seconds ago. Tracker ID changes or reuse can split or merge sessions incorrectly.
-- On startup, previously open sessions are closed with their entry time as the exit time. These records are cleanup artifacts rather than measured attendance durations.
+- On startup, previously open sessions are closed at the restart timestamp. These records are interruption artifacts rather than measured attendance durations.
 - Detection, face matching, occlusion handling, and tracking need evaluation on the intended camera conditions. There is no committed sample dataset or published accuracy/latency benchmark.
 - These instructions reflect the source and manifests. A full installation, webcam run, training run, and dashboard session have not been independently validated as part of the documentation update.

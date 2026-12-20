@@ -29,8 +29,9 @@ def init_db():
         if 'camera_id' not in columns:
             cursor.execute("ALTER TABLE events ADD COLUMN camera_id TEXT NOT NULL DEFAULT '0'")
             
-        # CLEANUP: Close any active sessions left open from the previous run abruptly stopping
-        cursor.execute("UPDATE events SET exit_time = entry_time WHERE exit_time IS NULL")
+        # Close sessions left open by an abrupt stop at the restart time. Using
+        # entry_time here created misleading zero-duration sessions in the dashboard.
+        cursor.execute("UPDATE events SET exit_time = ? WHERE exit_time IS NULL", (time.time(),))
             
         conn.commit()
 
