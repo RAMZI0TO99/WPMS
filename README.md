@@ -1,5 +1,7 @@
 # WPMS · Workplace Monitoring System
 
+[![CI](https://github.com/RAMZI0TO99/WPMS/actions/workflows/state-machine.yml/badge.svg)](https://github.com/RAMZI0TO99/WPMS/actions/workflows/state-machine.yml) [![Latest release](https://img.shields.io/github/v/release/RAMZI0TO99/WPMS)](https://github.com/RAMZI0TO99/WPMS/releases)
+
 A computer vision prototype that turns camera detections into manager-presence sessions. WPMS connects YOLO detection and ByteTrack tracking to a small state machine, SQLite event storage, and a Streamlit dashboard.
 
 The project explores the full path from video inference to reviewable session records. Presence means visibility in a camera feed; configurable floor zones and physical entry/exit boundaries are not implemented.

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use WPMS, please cite this release."
+title: "WPMS: Workplace Monitoring System"
+version: "0.2.0"
+date-released: 2026-12-20
+authors:
+  - family-names: Alashmali
+    given-names: Ramzi
+repository-code: "https://github.com/RAMZI0TO99/WPMS"
+abstract: "A computer-vision workplace monitoring prototype that connects tracking, presence state, SQLite event storage, and a Streamlit dashboard."
+keywords:
+  - computer vision
+  - object tracking
+  - state machine
+  - workplace analytics
